@@ -1,7 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router";
+import {
+	createBrowserRouter,
+	RouterProvider,
+	createMemoryRouter,
+} from "react-router";
 import "./index.css";
+import {UserNewRoute} from "./routes/user-new";
 
 const router = createBrowserRouter([
 	{
@@ -26,8 +31,27 @@ const router = createBrowserRouter([
 	},
 ]);
 
+export const memoryRouter = createMemoryRouter([
+  {
+    path: "/",
+    element: null,
+  },
+	{
+		path: "/users/new",
+    // element: <div>New User</div>,
+		// lazy: () => import("./routes/user-new"),
+    Component: UserNewRoute,
+	},
+]);
+
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
 		<RouterProvider router={router} />
+	</StrictMode>,
+);
+
+createRoot(document.getElementById("modal-root")!).render(
+	<StrictMode>
+		<RouterProvider router={memoryRouter} />
 	</StrictMode>,
 );
