@@ -1,5 +1,5 @@
 import { useLoaderData } from "react-router";
-import { createPortal } from "react-dom";
+import { Modal } from "../components/Modal";
 
 export async function loader() {
 	return {
@@ -15,22 +15,21 @@ export function UserNewRoute() {
 	return (
 		<div>
 			<h2>UserNewRoute</h2>
-			<form>
-				<label>Name:</label>
-				<input type="text" name="name" value={name} />
-				<br />
-				<label>Email:</label>
-				<input type="email" name="email" value={email} />
-				<button type="submit">Create User</button>
-			</form>
+			<Modal isOpen={true}>
+				<form>
+					<h3 style={{ marginTop: 0 }}>New User</h3>
+					<div style={{ marginBottom: '1rem' }}>
+						<label style={{ display: 'block', marginBottom: '0.5rem' }}>Name:</label>
+						<input type="text" name="name" value={name} style={{ width: '100%', padding: '0.5rem' }} />
+					</div>
+					<div style={{ marginBottom: '1rem' }}>
+						<label style={{ display: 'block', marginBottom: '0.5rem' }}>Email:</label>
+						<input type="email" name="email" value={email} style={{ width: '100%', padding: '0.5rem' }} />
+					</div>
+					<button type="submit" style={{ marginRight: '0.5rem' }}>Save</button>
+					<button type="button">Cancel</button>
+				</form>
+			</Modal>
 		</div>
 	);
-	// return createPortal(
-	// 	<div style={{ display: "flex", gap: "2rem" }}>
-	// 		<div>
-	// 			<h2>User New</h2>
-	// 		</div>
-	// 	</div>,
-	// 	document.getElementById("modal-root")!,
-	// );
 }
