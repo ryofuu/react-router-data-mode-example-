@@ -5,12 +5,14 @@ import "./index.css";
 import { memoryRouter } from "./memory-router";
 import { browserRouter } from "./browser-router";
 
+// biome-ignore lint/style/noNonNullAssertion: <explanation>
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
 		<RouterProvider router={browserRouter} />
 	</StrictMode>,
 );
 
+// biome-ignore lint/style/noNonNullAssertion: <explanation>
 createRoot(document.getElementById("modal-root")!).render(
 	<StrictMode>
 		<RouterProvider router={memoryRouter} />

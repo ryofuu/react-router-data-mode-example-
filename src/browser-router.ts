@@ -7,10 +7,6 @@ export const browserRouter = createBrowserRouter([
 		lazy: () => import("./routes/root"),
 		children: [
 			{
-				index: true,
-				lazy: () => import("./routes/home"),
-			},
-			{
 				path: "users",
 				lazy: () => import("./routes/users"),
 				children: [
