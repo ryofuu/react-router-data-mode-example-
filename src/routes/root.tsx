@@ -1,5 +1,5 @@
 import { Outlet, Link } from "react-router";
-import { memoryRouter } from "./../main";
+import { memoryRouter } from "./../memory-router";
 
 export function Component() {
 	return (
