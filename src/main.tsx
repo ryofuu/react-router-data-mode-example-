@@ -6,7 +6,8 @@ import {
 	createMemoryRouter,
 } from "react-router";
 import "./index.css";
-import {UserNewRoute} from "./routes/user-new";
+import { UserNewRoute } from "./routes/user-new";
+import {createPortal} from 'react-dom'
 
 const router = createBrowserRouter([
 	{
@@ -32,15 +33,15 @@ const router = createBrowserRouter([
 ]);
 
 export const memoryRouter = createMemoryRouter([
-  {
-    path: "/",
-    element: null,
-  },
+	{
+		path: "/",
+		element: null,
+	},
 	{
 		path: "/users/new",
-    // element: <div>New User</div>,
+		// element: <div>New User</div>,
 		// lazy: () => import("./routes/user-new"),
-    Component: UserNewRoute,
+		Component: UserNewRoute,
 	},
 ]);
 
@@ -52,6 +53,6 @@ createRoot(document.getElementById("root")!).render(
 
 createRoot(document.getElementById("modal-root")!).render(
 	<StrictMode>
-		<RouterProvider router={memoryRouter} />
+		{(<RouterProvider router={memoryRouter} />)}
 	</StrictMode>,
 );

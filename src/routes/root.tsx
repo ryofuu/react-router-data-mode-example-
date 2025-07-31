@@ -1,5 +1,5 @@
 import { Outlet, Link } from "react-router";
-import {memoryRouter} from './../main'
+import { memoryRouter } from "./../main";
 
 export function Component() {
 	return (
@@ -8,10 +8,12 @@ export function Component() {
 				<Link to="/" style={{ marginRight: "1rem" }}>
 					Home
 				</Link>
-				<Link to="/users" style={{ marginRight: "1rem" }}>Users</Link>
-        <button onClick={() => memoryRouter.navigate("/users/new")}>
-          New User
-        </button>
+				<Link to="/users" style={{ marginRight: "1rem" }}>
+					Users
+				</Link>
+				<button onClick={() => memoryRouter.navigate("/users/new")}>
+					New User
+				</button>
 			</nav>
 			<main style={{ padding: "1rem" }}>
 				<Outlet />
