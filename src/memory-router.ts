@@ -1,5 +1,5 @@
 import { createMemoryRouter } from "react-router";
-import { UserNewRoute, loader } from "./routes/user-new";
+import { UserNewRoute, loader, action } from "./routes/user-new";
 
 export const memoryRouter = createMemoryRouter([
 	{
@@ -10,5 +10,6 @@ export const memoryRouter = createMemoryRouter([
 		path: "/users/new",
 		Component: UserNewRoute,
 		loader,
+		action,
 	},
 ]);

@@ -1,21 +1,8 @@
 import { Outlet, Link, useLoaderData } from "react-router";
-
-export const users = [
-	{ id: 1, name: "Alice Johnson", email: "alice@example.com" },
-	{ id: 2, name: "Bob Smith", email: "bob@example.com" },
-	{ id: 3, name: "Carol Williams", email: "carol@example.com" },
-];
-
-interface User {
-	id: number;
-	name: string;
-	email: string;
-}
+import { getAllUsers, type User } from "../repositories/user.repository";
 
 export async function loader(): Promise<User[]> {
-	await new Promise((resolve) => setTimeout(resolve, 300));
-
-	return users;
+	return await getAllUsers();
 }
 
 export function Component() {

@@ -16,6 +16,7 @@ export function Component() {
 				</button>
 			</nav>
 			<main style={{ padding: "1rem" }}>
+				<input type="text" />
 				<Outlet />
 			</main>
 		</div>

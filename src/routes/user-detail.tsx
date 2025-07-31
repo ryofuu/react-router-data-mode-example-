@@ -1,5 +1,5 @@
 import { useLoaderData, type LoaderFunction } from "react-router";
-import { users } from "./users";
+import { getUserById } from "../repositories/user.repository";
 
 interface UserDetail {
 	id: number;
@@ -7,9 +7,8 @@ interface UserDetail {
 }
 
 export const loader: LoaderFunction = async ({ params }) => {
-	await new Promise((resolve) => setTimeout(resolve, 400));
-	const userId = parseInt(params.userId || "0", 10);
-	const user = users.find((user) => user.id === userId);
+	const userId = parseInt(params.userId as string);
+	const user = await getUserById(userId);
 
 	if (!user) {
 		throw new Response("User not found", { status: 404 });
@@ -22,7 +21,8 @@ export function Component() {
 
 	return (
 		<div>
-			<h3>{JSON.stringify(user, null, 2)}</h3>
+			<h2>User Detail</h2>
+			<div>{JSON.stringify(user, null, 2)}</div>
 		</div>
 	);
 }

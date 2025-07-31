@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router";
 import { Modal } from "../components/Modal";
 import { memoryRouter } from "./../memory-router";
+import { createUser } from "../repositories/user.repository";
 
 export async function loader() {
 	return {
@@ -9,8 +10,16 @@ export async function loader() {
 	};
 }
 
+export async function action({ request }) {
+	console.log("users new action called");
+	const formData = await request.formData();
+	const name = formData.get("name");
+	const email = formData.get("email");
+	const newUser = await createUser(name as string, email as string);
+	return newUser;
+}
+
 export function UserNewRoute() {
-	// const users = useLoaderData<User[]>();
 	const { name, email } = useLoaderData<typeof loader>();
 	const handleClose = () => {
 		memoryRouter.navigate(-1);
@@ -20,7 +29,7 @@ export function UserNewRoute() {
 		<Modal isOpen={true}>
 			<div>
 				<h2>UserNewRoute</h2>
-				<form>
+				<form method="post" action="/users/new">
 					<h3 style={{ marginTop: 0 }}>New User</h3>
 					<div style={{ marginBottom: "1rem" }}>
 						<label style={{ display: "block", marginBottom: "0.5rem" }}>
