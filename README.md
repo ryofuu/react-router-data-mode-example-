@@ -3,6 +3,8 @@
 React Router v7のデータモード（loader/action）を使用したサンプルアプリケーションです。
 BrowserRouterとMemoryRouterを併用し、モーダル表示やネストルーティングを実装しています。
 
+https://github.com/user-attachments/assets/51024d31-ee5f-4660-8878-a30465ecbb1c
+
 ## 技術スタック
 
 - React 19
