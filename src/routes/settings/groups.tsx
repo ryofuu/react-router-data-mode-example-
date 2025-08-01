@@ -2,7 +2,7 @@ import { Outlet, useLoaderData } from "react-router";
 import { getAllGroups, type Group } from "@/repositories/group.repository";
 import { memoryRouter } from "@/memory-router";
 
-export async function loader(): Promise<Group[]> {
+export async function clientLoader(): Promise<Group[]> {
 	return await getAllGroups();
 }
 
@@ -12,14 +12,6 @@ export default function SettingsGroupIndexRoute() {
 	return (
 		<div className="list-container">
 			<h2>グループ設定</h2>
-
-			<button
-				type="button"
-				className="create-button"
-				onClick={() => memoryRouter.navigate("/groups/new")}
-			>
-				新規グループ作成
-			</button>
 
 			<ul className="item-list">
 				{groups.map((group) => (

@@ -1,19 +1,11 @@
-import { useLoaderData, Form } from "react-router";
+import { Form } from "react-router";
 import type { ActionFunctionArgs } from "react-router";
 import { Modal } from "../components/Modal";
 import { memoryRouter } from "./../memory-router";
 import { createUser } from "../repositories/user.repository";
 import { browserRouter } from "../browser-router";
 
-export async function loader() {
-	return {
-		name: "New User",
-		email: "new@example.com",
-	};
-}
-
-export async function action({ request }: ActionFunctionArgs) {
-	console.log("users new action called");
+export async function clientAction({ request }: ActionFunctionArgs) {
 	const formData = await request.formData();
 	const name = formData.get("name");
 	const email = formData.get("email");
@@ -28,8 +20,7 @@ export async function action({ request }: ActionFunctionArgs) {
 	return newUser;
 }
 
-export function UserNewRoute() {
-	const { name, email } = useLoaderData<typeof loader>();
+export default function UserNewRoute() {
 	const handleClose = () => {
 		memoryRouter.navigate(-1);
 	};
@@ -46,28 +37,20 @@ export function UserNewRoute() {
 				<Form method="post" className="form">
 					<div className="form-group">
 						<label htmlFor="name">名前</label>
-						<input
-							type="text"
-							name="name"
-							id="name"
-							defaultValue={name}
-							required
-						/>
+						<input type="text" name="name" id="name" required />
 					</div>
-					
+
 					<div className="form-group">
 						<label htmlFor="email">メールアドレス</label>
-						<input
-							type="email"
-							name="email"
-							id="email"
-							defaultValue={email}
-							required
-						/>
+						<input type="email" name="email" id="email" required />
 					</div>
-					
+
 					<div className="form-actions">
-						<button type="button" onClick={handleClose} className="button-cancel">
+						<button
+							type="button"
+							onClick={handleClose}
+							className="button-cancel"
+						>
 							キャンセル
 						</button>
 						<button type="submit" className="button-submit">

@@ -23,7 +23,12 @@ export default tseslint.config([
 			"react-refresh/only-export-components": [
 				"warn",
 				{
-					allowExportNames: ["loader", "action", "Component", "ErrorBoundary"],
+					allowExportNames: [
+						"clientLoader",
+						"clientAction",
+						"Component",
+						"ErrorBoundary",
+					],
 				},
 			],
 		},
