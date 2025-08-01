@@ -1,69 +1,50 @@
-# React + TypeScript + Vite
+# React Router Data Mode Example
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React Router v7のデータモード（loader/action）を使用したサンプルアプリケーションです。
+BrowserRouterとMemoryRouterを併用し、モーダル表示やネストルーティングを実装しています。
 
-Currently, two official plugins are available:
+## 技術スタック
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19
+- React Router 7
+- TypeScript
+- Vite
+- Biome (フォーマッター)
 
-## Expanding the ESLint configuration
+## 初期構築手順
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## プロジェクト構成
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/       # 共通コンポーネント
+│   └── Modal.tsx    # モーダルコンポーネント
+├── repositories/    # データリポジトリ
+│   ├── group.repository.ts
+│   └── user.repository.ts
+├── routes/          # ルートコンポーネント
+│   ├── root.tsx
+│   ├── users.tsx
+│   ├── user-detail.tsx
+│   ├── user-new.tsx
+│   ├── settings.tsx
+│   └── settings/
+│       ├── groups.tsx
+│       └── groups.$id.edit.tsx
+├── browser-router.ts # BrowserRouterの設定
+├── memory-router.ts  # MemoryRouterの設定（モーダル用）
+└── main.tsx         # エントリーポイント
+```
+
+## 機能
+
+- ユーザー一覧・詳細表示
+- ユーザー作成（モーダル）
+- グループ管理（設定画面）
+- グループ編集（ネストモーダル）
+- React RouterのLoader/Actionパターンを使用したデータ取得・更新
